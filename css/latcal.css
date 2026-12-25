@@ -1,0 +1,202 @@
+/* LatCal: classic serif and brass on ink, one continuous dark page. No web fonts: nothing is
+   loaded from other servers. */
+:root {
+  --ink: #0c0e13;
+  --ivory: #efe8da;
+  --ivory-dim: #b9b2a4;
+  --brass: #c8a96a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 3rem); margin-inline: auto; }
+.narrow { width: min(780px, 100% - 3rem); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--ivory); color: var(--ink); padding: .5rem 1rem; }
+
+/* ---- the scene: one field of pebbles behind the opening and the products ---- */
+.scene { position: relative; background: var(--ink); color: var(--ivory); overflow: hidden; isolation: isolate; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.hero::after {  /* keeps the words readable over the moving field; fades out at the bottom so the field flows on */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  background:
+    linear-gradient(90deg, rgba(12, 14, 19, .82) 0%, rgba(12, 14, 19, .35) 50%, rgba(12, 14, 19, 0) 72%),
+    radial-gradient(ellipse at 50% 50%, rgba(12, 14, 19, 0) 45%, rgba(12, 14, 19, .6) 100%);
+}
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 1.6rem 0; }
+.mark { font-family: var(--serif); font-size: 1.35rem; letter-spacing: .04em; text-decoration: none; }
+.nav-links a {
+  margin-left: 2rem;
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ivory-dim);
+  transition: color .25s;
+}
+.nav-links a:hover { color: var(--ivory); }
+.hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0 7rem; }
+.wordmark {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 15vw, 11.5rem);
+  line-height: .9;
+  letter-spacing: -.012em;
+}
+.rule { width: 5.5rem; height: 1px; margin: 2.2rem 0 1.5rem; background: var(--brass); }
+.tagline { margin: 0 0 1rem; font-style: italic; font-size: clamp(1.45rem, 2.7vw, 2.05rem); }
+.lede { max-width: 36rem; margin: 0 0 2.4rem; color: var(--ivory-dim); }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.btn {
+  padding: .95rem 1.7rem;
+  border: 1px solid var(--brass);
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.btn:hover { background: transparent; color: var(--ivory); }
+.btn.ghost { background: transparent; color: var(--ivory); border-color: rgba(239, 232, 218, .35); }
+.btn.ghost:hover { border-color: var(--brass); color: var(--brass); }
+.hint {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(239, 232, 218, .42);
+}
+@media (hover: none) { .hint { display: none; } }
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(var(--brass), rgba(200, 169, 106, 0));
+  transform: translateX(-50%);
+  animation: drop 2.6s ease-in-out infinite;
+}
+@keyframes drop {
+  0% { opacity: 0; transform: translate(-50%, -10px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+/* ---- products ---- */
+.products { padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(5rem, 11vw, 9rem); text-align: center; }  /* on the same field */
+.section-title { margin: 0; font-weight: 400; font-size: clamp(2.1rem, 4.2vw, 3.1rem); }
+.section-title::after { content: ""; display: block; width: 4rem; height: 1px; margin: 1.6rem auto clamp(2.6rem, 5.5vw, 3.8rem); background: var(--brass); }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(3rem, 10vw, 9rem); }
+.logo-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.1rem 1rem 1.4rem;
+  color: var(--ivory);
+  text-decoration: none;
+  transition: transform .35s ease;
+}
+.logo-link::after {  /* a brass line draws in under the logo on hover */
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 0;
+  height: 1px;
+  background: var(--brass);
+  transition: left .35s ease, right .35s ease;
+}
+a.logo-link:hover { transform: translateY(-3px); }
+a.logo-link:hover::after, a.logo-link:focus-visible::after { left: 0; right: 0; }
+/* each product: its logo on top, its name below */
+.mark-box { display: flex; align-items: center; justify-content: center; height: clamp(7rem, 13vw, 9rem); }
+.pmark { display: block; height: 100%; width: auto; }
+.fram-mark { height: 82%; border-radius: 22%; box-shadow: 0 10px 34px rgba(31, 111, 235, .35); }
+.fram-logo { display: block; height: clamp(1.9rem, 3.4vw, 2.35rem); width: auto; margin-top: .25rem; }
+/* Codex Genie's beacon sends out a slow ping, as on its own site */
+.cg-ping { transform-box: fill-box; transform-origin: center; animation: cg-ping 2.8s ease-out infinite; }
+@keyframes cg-ping { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(2.5); opacity: 0; } }
+/* Codex Genie's own name: a heavy serif in its blue, purple and pink gradient (the bright shades from its site) */
+.cg-wordmark {
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: #c084fc;
+  background: linear-gradient(90deg, #60a5fa, #c084fc 55%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.foot { padding: 2.2rem 0; border-top: 1px solid rgba(239, 232, 218, .08); background: var(--ink); color: var(--ivory-dim); font-family: var(--sans); font-size: .85rem; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; }
+.foot .mark { margin-right: auto; color: var(--ivory); font-family: var(--serif); font-size: 1.2rem; }
+.foot a { color: var(--ivory-dim); transition: color .25s; }
+.foot a:hover { color: var(--brass); }
+
+/* ---- small screens ---- */
+@media (max-width: 600px) {
+  .nav-links a { margin-left: 1.2rem; }
+  .logos { flex-direction: column; align-items: center; gap: 1.8rem; }
+  .hero::after {
+    background: linear-gradient(180deg, rgba(12, 14, 19, .2) 0%, rgba(12, 14, 19, .78) 55%, rgba(12, 14, 19, .5) 100%);
+  }
+}
+
+/* ---- entrances (only with scripts on, and never with reduced motion) ---- */
+.js .hero-body > * { animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+.js .hero-body > :nth-child(2) { animation-delay: .25s; }
+.js .hero-body > :nth-child(3) { animation-delay: .4s; }
+.js .hero-body > :nth-child(4) { animation-delay: .55s; }
+.js .hero-body > :nth-child(5) { animation-delay: .7s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll, .js .hero-body > * { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .logo-link, .logo-link::after { transition: none; }
+  .cg-ping { display: none; }
+}
